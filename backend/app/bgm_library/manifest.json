@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "moods": [
+    {"id": "calm",      "label": "Calm",      "description": "Soft, mellow, reflective — good for talking-head, edukasi, spiritual"},
+    {"id": "dark",      "label": "Dark",      "description": "Tense, moody, suspenseful — good for horor, misteri, true-crime"},
+    {"id": "epic",      "label": "Epic",      "description": "Big, dramatic, bossfight — good for sport, hype, workout"},
+    {"id": "cheerful",  "label": "Cheerful",  "description": "Upbeat, major-key, happy — good for daily life, vlog, motivational"},
+    {"id": "cinematic", "label": "Cinematic", "description": "Narrative, orchestral — good for drama, storytelling, dracin"},
+    {"id": "playful",   "label": "Playful",   "description": "Quirky, game-music, fun — good for kids, animasi, meme"}
+  ],
+  "category_mood_map": {
+    "agama":     ["calm", "cinematic"],
+    "islami":    ["calm", "cinematic"],
+    "kesehatan": ["calm", "cheerful"],
+    "horor":     ["dark"],
+    "dracin":    ["cinematic", "dark"],
+    "misteri":   ["dark", "cinematic"],
+    "animasi":   ["playful", "cheerful"],
+    "sport":     ["epic"],
+    "sains":     ["calm", "cinematic"],
+    "motivasi":  ["epic", "cheerful"],
+    "komedi":    ["playful", "cheerful"]
+  },
+  "tracks": [
+    {"id": "calm-morning-chill",          "mood": "calm",      "title": "Morning's Chill",              "author": "Komiku",     "license": "CC0", "file": "calm__morning-chill.mp3"},
+    {"id": "calm-relaxing-ukulele",       "mood": "calm",      "title": "Red Hair, Blue Sky",           "author": "Monplaisir", "license": "CC0", "file": "calm__relaxing-ukulele.mp3"},
+    {"id": "calm-kitchen-table",          "mood": "calm",      "title": "Fork (Kitchen Table)",         "author": "Monplaisir", "license": "CC0", "file": "calm__kitchen-table.mp3"},
+
+    {"id": "dark-ancient-heavy-tech",     "mood": "dark",      "title": "Ancient Heavy Tech Donjon",    "author": "Komiku",     "license": "CC0", "file": "dark__ancient-heavy-tech-donjon.mp3"},
+    {"id": "dark-hear-my-evil-plan",      "mood": "dark",      "title": "Hear My Evil Plan",            "author": "Komiku",     "license": "CC0", "file": "dark__hear-my-evil-plan.mp3"},
+    {"id": "dark-afraid-or-sad",          "mood": "dark",      "title": "Should We Be Afraid Or Sad",   "author": "Komiku",     "license": "CC0", "file": "dark__should-we-be-afraid-or-sad.mp3"},
+
+    {"id": "epic-true-last-boss",         "mood": "epic",      "title": "The True Last Boss",           "author": "Komiku",     "license": "CC0", "file": "epic__the-true-last-boss.mp3"},
+    {"id": "epic-intense-fight",          "mood": "epic",      "title": "Intense Fight",                "author": "Komiku",     "license": "CC0", "file": "epic__intense-fight.mp3"},
+    {"id": "epic-ultimate-power",         "mood": "epic",      "title": "Ultimate Power",               "author": "Komiku",     "license": "CC0", "file": "epic__ultimate-power.mp3"},
+
+    {"id": "cheerful-ceremony",           "mood": "cheerful",  "title": "The Ceremony",                 "author": "Komiku",     "license": "CC0", "file": "cheerful__ceremony.mp3"},
+    {"id": "cheerful-another-day",        "mood": "cheerful",  "title": "Another Day In The Countryside","author": "Komiku",    "license": "CC0", "file": "cheerful__another-day-countryside.mp3"},
+    {"id": "cheerful-friends-theme",      "mood": "cheerful",  "title": "Friends's Theme",              "author": "Komiku",     "license": "CC0", "file": "cheerful__friends-theme.mp3"},
+
+    {"id": "cinematic-tale-on-the-late",  "mood": "cinematic", "title": "Tale On The Late (Main Theme)", "author": "Komiku",    "license": "CC0", "file": "cinematic__tale-on-the-late-main-theme.mp3"},
+    {"id": "cinematic-main-reason",       "mood": "cinematic", "title": "The Main Reason We Are Here",  "author": "Komiku",     "license": "CC0", "file": "cinematic__the-main-reason-we-are-here.mp3"},
+    {"id": "cinematic-forest-for-you",    "mood": "cinematic", "title": "A Forest For You And Me",      "author": "Komiku",     "license": "CC0", "file": "cinematic__a-forest-for-you-and-me.mp3"},
+
+    {"id": "playful-awkward-cute-dance",  "mood": "playful",   "title": "Awkward Cute Dance",           "author": "Komiku",     "license": "CC0", "file": "playful__awkward-cute-dance.mp3"},
+    {"id": "playful-dance-meowsic",       "mood": "playful",   "title": "Dance Contest To The Meowsic", "author": "Komiku",     "license": "CC0", "file": "playful__dance-contest-meowsic.mp3"},
+    {"id": "playful-mini-game",           "mood": "playful",   "title": "The Mini Game",                "author": "Komiku",     "license": "CC0", "file": "playful__mini-game.mp3"}
+  ]
+}

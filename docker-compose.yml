@@ -1,0 +1,48 @@
+# One-command launch:
+#
+#     docker compose up -d
+#
+# Then open http://localhost:8080 (or whatever PORT you set in .env).
+# Everything is same-origin: the `web` container serves the Next.js static
+# export and reverse-proxies /api/* to the `backend` container.
+#
+# Pro-mode project files persist in the named volume `projects_data`.
+
+services:
+  backend:
+    build:
+      context: ./backend
+    image: drisstudioai/backend:latest
+    restart: unless-stopped
+    environment:
+      # project_store reads this to override the on-disk data directory.
+      DRISSTUDIO_PROJECTS_DIR: /data
+      PORT: "8000"
+    volumes:
+      - projects_data:/data
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/bgm-library/manifest', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # Empty string = same-origin fetches (Caddy proxies /api → backend).
+        # Override if you want the static bundle to call a different host.
+        NEXT_PUBLIC_API_BASE: ""
+    image: drisstudioai/web:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:80"
+
+volumes:
+  projects_data:

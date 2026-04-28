@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Tailwind v4 class-based dark variant.
+ *
+ * By default Tailwind v4 wires `dark:*` utilities to the user's OS
+ * preference (`@media (prefers-color-scheme: dark)`). We flip it to a
+ * class selector so a <ThemeToggle> button can opt in to dark/light at
+ * runtime independent of the OS setting.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Theme tokens --------------------------------------------------------
+ *
+ * The body reads these variables for background + primary text. Dark mode
+ * overrides land on .dark on <html> (ThemeToggle). Cards that use Tailwind
+ * `dark:bg-…` utilities keep working via the custom-variant above.
+ */
+:root {
+  color-scheme: light;
+  --app-bg: #f7f7fb;
+  --app-bg-accent-a: rgba(139, 92, 246, 0.1); /* top-right violet wash */
+  --app-bg-accent-b: rgba(236, 72, 153, 0.08); /* bottom-left pink wash */
+  --app-fg: #0f0f17;
+  --grid-line: rgba(15, 15, 23, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --app-bg: #05050a;
+  --app-bg-accent-a: rgba(139, 92, 246, 0.25);
+  --app-bg-accent-b: rgba(236, 72, 153, 0.18);
+  --app-fg: #f4f4f5;
+  --grid-line: rgba(255, 255, 255, 0.04);
+}
+
+html,
+body {
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background:
+    radial-gradient(1000px 600px at 85% -10%, var(--app-bg-accent-a), transparent 60%),
+    radial-gradient(800px 500px at 5% 110%, var(--app-bg-accent-b), transparent 60%),
+    var(--app-bg);
+  min-height: 100vh;
+  /* Smooth the flip so mode changes don't feel jarring. */
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+@theme inline {
+  --color-background: var(--app-bg);
+  --color-foreground: var(--app-fg);
+}
+
+/* Custom gradients + utilities */
+
+.bg-aurora {
+  background:
+    radial-gradient(600px 400px at 70% 0%, rgba(168, 85, 247, 0.35), transparent 60%),
+    radial-gradient(500px 400px at 20% 100%, rgba(236, 72, 153, 0.25), transparent 60%),
+    linear-gradient(180deg, rgba(13, 10, 29, 0.8), rgba(9, 9, 20, 0.8));
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #7c3aed, #db2777, #4f46e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .gradient-text {
+  background: linear-gradient(90deg, #c4b5fd, #f0abfc, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ring-accent {
+  box-shadow:
+    0 0 0 1px rgba(15, 15, 23, 0.06),
+    0 20px 60px -20px rgba(139, 92, 246, 0.25);
+}
+.dark .ring-accent {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 20px 60px -20px rgba(139, 92, 246, 0.45);
+}
+
+/* Simple spinner */
+.spinner {
+  border: 2px solid rgba(15, 15, 23, 0.15);
+  border-top-color: #7c3aed;
+  border-radius: 9999px;
+  width: 14px;
+  height: 14px;
+  animation: spin 0.7s linear infinite;
+}
+.dark .spinner {
+  border-color: rgba(255, 255, 255, 0.15);
+  border-top-color: #c4b5fd;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Decorative fade-in-on-mount animation.
+ *
+ * Previously the page used <motion.*> components from framer-motion for the
+ * hero/category/topic fade-ins. Under React 19 + Next 16 those delayed
+ * animations didn't always fire on first mount, leaving content stuck at
+ * opacity:0. The motion components aren't needed for these decorative
+ * entrances (nothing mounts/unmounts conditionally), so a pure-CSS keyframe
+ * animation is both more robust and lighter-weight.
+ */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fade-in-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal open animations. Exit animations are skipped intentionally — the
+ * overhead of AnimatePresence wasn't worth the same framer-motion bug.
+ */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.modal-fade-in {
+  animation: modal-fade-in 0.18s ease-out both;
+}
+
+@keyframes modal-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+.modal-pop-in {
+  animation: modal-pop-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .modal-fade-in,
+  .modal-pop-in {
+    animation: none;
+  }
+  body {
+    transition: none;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 40%, transparent 80%);
+}

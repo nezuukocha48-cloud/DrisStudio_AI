@@ -1,0 +1,31 @@
+# Caddy config baked into the frontend image. Fronts both the static export
+# (Next.js `output: "export"`) and the FastAPI backend so the browser sees
+# one origin. In docker-compose the backend is reachable at `backend:8000`.
+
+:80 {
+    encode gzip zstd
+
+    # Route API calls to the FastAPI container. Long timeouts because MP4
+    # compose and TTS batches can run 30–120s on small VPS.
+    handle /api/* {
+        reverse_proxy backend:8000 {
+            transport http {
+                read_timeout 600s
+                write_timeout 600s
+                dial_timeout 10s
+            }
+        }
+    }
+
+    # Everything else = static Next.js export.
+    handle {
+        root * /srv
+        try_files {path} {path}/ /index.html
+        file_server
+    }
+
+    # Accommodate base64 upload payloads (BGM up to 25 MB, multi-scene ZIP).
+    request_body {
+        max_size 100MB
+    }
+}
